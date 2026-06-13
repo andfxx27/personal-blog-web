@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <title>Personal Blog | Admin Create Blog Article</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}">
+
+    <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/admin-home(page=1, size=10)}">Personal Blog Web</a>
+        <button aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation"
+                class="navbar-toggler"
+                data-bs-target="#navbarNavDropdown" data-bs-toggle="collapse" type="button">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNavDropdown">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a aria-current="page" class="nav-link" th:classappend="${currentURI == '/admin-home'} ? 'active'"
+                       th:href="@{/admin-home(page=1, size=10)}">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a aria-current="page" class="nav-link"
+                       th:classappend="${currentURI == '/admin-create-blog-article'} ? 'active'"
+                       th:href="@{/admin-create-blog-article}">Create</a>
+                </li>
+            </ul>
+            <ul th:classappend="navbar-nav">
+                <li class="nav-item dropdown me-5">
+                    <a aria-expanded="false" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#"
+                       role="button">
+                        More
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <form method="post" th:action="@{/logout}">
+                                <button class="dropdown-item" type="submit">Logout</button>
+                            </form>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <h1 class="display-4 mt-3">Create Blog Article</h1>
+
+    <hr/>
+
+    <form method="post"
+          th:action="@{/admin-create-blog-article}"
+          th:object="${blogArticleCreateRequestDto}">
+        <div class="mb-3">
+            <label class="form-label" for="blogArticleTitle">Title</label>
+            <input class="form-control" id="blogArticleTitle" name="blogArticleTitle" th:field="*{title}"
+                   type="text">
+
+            <div class="alert alert-danger mt-3 d-flex flex-row justify-content-between" role="alert"
+                 th:errors="*{title}" th:if="${#fields.hasErrors('title')}">
+                Invalid blog article title.
+                <button aria-label="Close" class="btn-close me-1" data-bs-dismiss="alert" type="button"></button>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="blogArticleContent">Content</label>
+            <textarea class="form-control" id="blogArticleContent" name="blogArticleContent" rows="10"
+                      th:field="*{content}"></textarea>
+
+            <div class="alert alert-danger mt-3 d-flex flex-row justify-content-between" role="alert"
+                 th:errors="*{content}" th:if="${#fields.hasErrors('content')}">
+                Invalid blog article content.
+                <button aria-label="Close" class="btn-close me-1" data-bs-dismiss="alert" type="button"></button>
+            </div>
+        </div>
+        <button class="btn btn-primary w-100" type="submit">Create</button>
+    </form>
+</div>
+
+<!--/*@thymesVar id="adminCreateBlogArticleFailedMessage" type="java.lang.String"*/-->
+<div class="toast-container position-fixed bottom-0 end-0 p-3" th:if="${adminCreateBlogArticleFailedMessage}">
+    <div aria-atomic="true" aria-live="assertive" class="toast text-bg-danger" id="createBlogArticleFailedMessageToast"
+         role="alert">
+        <div class="toast-header">
+            <strong class="me-auto">Create Article Error</strong>
+            <!--/*@thymesVar id="toastTimestamp" type="java.lang.String"*/-->
+            <small th:text="${toastTimestamp}">Just Now</small>
+            <button aria-label="Close" class="btn-close btn-close-white" data-bs-dismiss="toast" type="button"></button>
+        </div>
+        <div class="toast-body" th:text="${adminCreateBlogArticleFailedMessage}"></div>
+    </div>
+</div>
+
+<script th:inline="javascript">
+    // Initialize all toasts present on the page layout natively -> The toast showing process is handled using HTML configuration class
+    // Bootstrap will show any toast element with 'show' class (see th:classappend part above)
+    const toastElList = document.querySelectorAll('.toast');
+    const toastList = [...toastElList].map(toastEl => new bootstrap.Toast(toastEl));
+
+    toastList.forEach(toast => toast.show());
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <title>Personal Blog | Admin Login</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}">
+
+    <script defer th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+</head>
+<body>
+
+<div class="alert alert-warning mt-3 d-flex flex-row justify-content-between" role="alert"
+     th:if="${param.logout}">
+    You have been logged out.
+    <button aria-label="Close" class="btn-close me-1" data-bs-dismiss="alert" type="button"></button>
+</div>
+
+<div class="container">
+    <h1 class="display-4 mt-3"><a class="text-decoration-none text-reset" th:href="@{/login}">Personal Blog Web</a>
+    </h1>
+
+    <hr/>
+
+    <form method="post" th:action="@{/login}">
+        <div class="mb-3">
+            <label class="form-label" for="username">Username</label>
+            <input aria-describedby="usernameHelp" class="form-control" id="username" name="username" type="text">
+            <div id="usernameHelp" th:class="form-text">We'll never share your username with anyone else.</div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="password">Password</label>
+            <input class="form-control" id="password" name="password" type="password">
+
+            <div class="alert alert-danger mt-3 d-flex flex-row justify-content-between" role="alert"
+                 th:if="${param.error}">
+                Invalid username and password.
+                <button aria-label="Close" class="btn-close me-1" data-bs-dismiss="alert" type="button"></button>
+            </div>
+        </div>
+        <button class="btn btn-primary w-100" type="submit">Login</button>
+    </form>
+</div>
+
+</body>
+</html>

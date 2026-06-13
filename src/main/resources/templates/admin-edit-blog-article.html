@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <title>Personal Blog | Admin Edit Blog Article</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}">
+
+    <script defer th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/admin-home(page=1, size=10)}">Personal Blog Web</a>
+        <button aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation"
+                class="navbar-toggler"
+                data-bs-target="#navbarNavDropdown" data-bs-toggle="collapse" type="button">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNavDropdown">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a aria-current="page" class="nav-link" th:classappend="${currentURI == '/admin-home'} ? 'active'"
+                       th:href="@{/admin-home(page=1, size=10)}">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a aria-current="page" class="nav-link"
+                       th:classappend="${currentURI == '/admin-create-blog-article'} ? 'active'"
+                       th:href="@{/admin-create-blog-article}">Create</a>
+                </li>
+            </ul>
+            <ul th:classappend="navbar-nav">
+                <li class="nav-item dropdown me-5">
+                    <a aria-expanded="false" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#"
+                       role="button">
+                        More
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <form method="post" th:action="@{/logout}">
+                                <button class="dropdown-item" type="submit">Logout</button>
+                            </form>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <h1 class="display-4 mt-3">Edit Blog Article</h1>
+
+    <hr/>
+
+    <form method="post"
+          th:action="@{/admin-edit-blog-article/{blogArticleId}(blogArticleId = ${blogArticleEditRequestDto.getId()})}"
+          th:object="${blogArticleEditRequestDto}">
+        <!-- Since http form only support post/ get method, we use hidden _method input to specify the request to a @PatchMapping endpoint -->
+        <input name="_method" type="hidden" value="patch"/>
+
+        <!-- Supply hidden id & createdDate input value to fill the request dto when being passed into the controller edit method -->
+        <input name="blogArticleId" th:field="*{id}" type="hidden"/>
+        <input name="blogArticleCreatedDate" th:field="*{createdDate}" type="hidden"/>
+
+        <div class="mb-3">
+            <label class="form-label" for="blogArticleTitle">Title</label>
+            <input class="form-control" id="blogArticleTitle" name="blogArticleTitle" th:field="*{title}"
+                   type="text">
+
+            <div class="alert alert-danger mt-3 d-flex flex-row justify-content-between" role="alert"
+                 th:errors="*{title}" th:if="${#fields.hasErrors('title')}">
+                Invalid blog article title.
+                <button aria-label="Close" class="btn-close me-1" data-bs-dismiss="alert" type="button"></button>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="blogArticleContent">Content</label>
+            <textarea class="form-control" id="blogArticleContent" name="blogArticleContent" rows="10"
+                      th:field="*{content}"></textarea>
+
+            <div class="alert alert-danger mt-3 d-flex flex-row justify-content-between" role="alert"
+                 th:errors="*{content}" th:if="${#fields.hasErrors('content')}">
+                Invalid blog article content.
+                <button aria-label="Close" class="btn-close me-1" data-bs-dismiss="alert" type="button"></button>
+            </div>
+        </div>
+        <button class="btn btn-primary w-100" type="submit">Edit</button>
+    </form>
+</div>
+
+</body>
+</html>
