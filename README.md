@@ -13,7 +13,7 @@ Simple Web based personal blog app
     2. `/blog-article/{blogArticleId}` → Blog article detail page
     3. `/admin-home` → Admin home page
     4. `/admin-create-blog-article` → Admin create blog article page
-    5. `//admin-edit-blog-article/{blogArticleId}` → Admin edit blog article page
+    5. `/admin-edit-blog-article/{blogArticleId}` → Admin edit blog article page
 5. List of functions:
     1. Overview of all blog articles written and its details (guest)
     2. Create & edit blog article (admin)
